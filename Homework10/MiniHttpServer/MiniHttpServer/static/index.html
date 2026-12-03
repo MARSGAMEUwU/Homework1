@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MiniHttpServer — главная</title>
+    <style>
+        :root { color-scheme: light dark; }
+        body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem 1rem; background: #f4f6fb; color: #1d2433; }
+        main { max-width: 760px; margin: 0 auto; }
+        h1 { margin-top: 0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+        a.card { display: block; padding: 1rem 1.1rem; background: #fff; border-radius: 12px; text-decoration: none; color: inherit; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+        a.card:hover { box-shadow: 0 3px 10px rgba(0,0,0,.2); }
+        a.card b { display: block; margin-bottom: .25rem; }
+        small { color: #5b6477; }
+        h2 { margin-top: 2rem; }
+        code { background: #e8ebf3; padding: .1rem .35rem; border-radius: 4px; }
+        @media (prefers-color-scheme: dark) {
+            body { background: #12151c; color: #e6e9f2; }
+            a.card { background: #1c212c; }
+            small { color: #9aa3b8; }
+            code { background: #2a3040; }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>MiniHttpServer</h1>
+    <p>Собственный HTTP-сервер на C#. Статические сайты:</p>
+    <div class="grid">
+        <a class="card" href="/SearcherFinder/"><b>SearcherFinder</b><small>Страница поисковой системы</small></a>
+        <a class="card" href="/Satisfactory/"><b>Satisfactory Wiki</b><small>Ресурс по учебной группе 11-541</small></a>
+        <a class="card" href="/DemoLogin/"><b>Demo Login</b><small>Учебная форма → /auth/sendemail</small></a>
+    </div>
+    <h2>Динамические страницы</h2>
+    <div class="grid">
+        <a class="card" href="/test/index"><b>/test/index</b><small>HtmlResult</small></a>
+        <a class="card" href="/test/info"><b>/test/info</b><small>JsonResult</small></a>
+        <a class="card" href="/test/details?id=15&amp;name=Alex"><b>/test/details</b><small>параметры Query</small></a>
+        <a class="card" href="/test/requestinfo"><b>/test/requestinfo</b><small>контекст запроса</small></a>
+        <a class="card" href="/Session/"><b>/Session/</b><small>вход, выход, Cookie sessionId</small></a>
+        <a class="card" href="/user/profile"><b>/user/profile</b><small>[Authorize]: без входа 401</small></a>
+        <a class="card" href="/cookie/set"><b>/cookie/set</b><small>HTTP Cookie</small></a>
+        <a class="card" href="/user/list"><b>/user/list</b><small>PostgreSQL → ORM → шаблон</small></a>
+        <a class="card" href="/product/list"><b>/product/list</b><small>вторая модель, JSON</small></a>
+    </div>
+</main>
+</body>
+</html>

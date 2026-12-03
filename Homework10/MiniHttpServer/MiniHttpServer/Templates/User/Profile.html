@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Профиль пользователя</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+        .badge { display: inline-block; padding: .15rem .6rem; border-radius: 1rem; font-size: .85rem; }
+        .on { background: #d6f5dd; color: #145a24; }
+        .off { background: #eee; color: #555; }
+        li { margin: .25rem 0; }
+    </style>
+</head>
+<body>
+    <h1>Профиль пользователя</h1>
+    <p>Имя: ${Name}</p>
+    <p>Возраст: ${Age}</p>
+    <p>Email: ${Email}</p>
+$if(IsActive)
+    <p>Статус: <span class="badge on">пользователь активен</span></p>
+$else
+    <p>Статус: <span class="badge off">пользователь неактивен</span></p>
+$endif
+    <h2>Навыки</h2>
+    <ul>
+$foreach(var skill in Skills)
+        <li>${skill}</li>
+$endfor
+    </ul>
+    <p><a href="/user/list">Список пользователей</a> · <a href="/">На главную</a></p>
+</body>
+</html>

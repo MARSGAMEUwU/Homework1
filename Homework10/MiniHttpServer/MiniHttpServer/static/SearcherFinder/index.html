@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SearcherFinder — найдётся всё</title>
+    <style>
+        :root { --accent: #3b6cf6; --bg: #f7f8fc; --fg: #1d2433; --muted: #6a7389; --card: #fff; }
+        @media (prefers-color-scheme: dark) {
+            :root { --bg: #12151c; --fg: #e6e9f2; --muted: #9aa3b8; --card: #1c212c; }
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); }
+        header, footer { padding: 1rem 1.5rem; display: flex; gap: 1rem; justify-content: flex-end; color: var(--muted); font-size: .9rem; }
+        header a, footer a { color: inherit; text-decoration: none; }
+        header a:hover, footer a:hover { text-decoration: underline; }
+        main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem; gap: 1.5rem; }
+        .logo { font-size: clamp(2.4rem, 9vw, 4.5rem); font-weight: 800; letter-spacing: -.03em; }
+        .logo span { color: var(--accent); }
+        form { width: 100%; max-width: 620px; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+        .box { width: 100%; display: flex; align-items: center; background: var(--card); border: 1px solid rgba(128,128,128,.35); border-radius: 999px; padding: .2rem .4rem .2rem 1.1rem; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+        .box:focus-within { border-color: var(--accent); box-shadow: 0 2px 14px rgba(59,108,246,.3); }
+        .box input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: inherit; font-size: 1.05rem; padding: .8rem .4rem; }
+        .box button { border: 0; background: var(--accent); color: #fff; font-size: 1rem; padding: .65rem 1.3rem; border-radius: 999px; cursor: pointer; }
+        .box button:hover { filter: brightness(1.1); }
+        .tips { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+        .tips button { border: 1px solid rgba(128,128,128,.35); background: var(--card); color: inherit; padding: .4rem .9rem; border-radius: 999px; cursor: pointer; font-size: .9rem; }
+        .tips button:hover { border-color: var(--accent); }
+        @media (max-width: 480px) { header, footer { justify-content: center; flex-wrap: wrap; } .box button { padding: .6rem 1rem; } }
+    </style>
+</head>
+<body>
+<header>
+    <a href="/">Главная</a>
+    <a href="/Satisfactory/">Wiki</a>
+    <a href="/DemoLogin/">Войти</a>
+</header>
+<main>
+    <div class="logo">Searcher<span>Finder</span></div>
+    <form action="https://duckduckgo.com/" method="get" target="_blank" role="search">
+        <div class="box">
+            <input type="search" name="q" placeholder="Что будем искать?" autocomplete="off" autofocus required aria-label="Поисковый запрос">
+            <button type="submit">Найти</button>
+        </div>
+        <div class="tips" aria-label="Примеры запросов">
+            <button type="button" data-q="HttpListener C#">HttpListener C#</button>
+            <button type="button" data-q="паттерн Chain of Responsibility">Chain of Responsibility</button>
+            <button type="button" data-q="MSTest AAA">MSTest AAA</button>
+        </div>
+    </form>
+</main>
+<footer>Учебный проект · страница полностью в одном файле</footer>
+<script>
+    document.querySelectorAll('.tips button').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var input = document.querySelector('input[name="q"]');
+            input.value = button.dataset.q;
+            input.focus();
+        });
+    });
+</script>
+</body>
+</html>

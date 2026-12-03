@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Satisfactory Wiki — учебная группа 11-541</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+    <img src="images/logo.svg" alt="" width="40" height="40">
+    <h1>Satisfactory Wiki</h1>
+    <nav>
+        <a href="#resources">Ресурсы</a>
+        <a href="#machines">Машины</a>
+        <a href="#belts">Конвейеры</a>
+        <a href="/">← MiniHttpServer</a>
+    </nav>
+</header>
+
+<main>
+    <section class="intro">
+        <p>Неофициальная учебная вики по игре <b>Satisfactory</b> — игре про строительство фабрик от первого лица.
+        Страница сделана для проверки раздачи статических файлов: HTML, CSS, JavaScript и изображения
+        загружаются с собственного HTTP-сервера.</p>
+        <input id="filter" type="search" placeholder="Фильтр по таблицам…" aria-label="Фильтр">
+    </section>
+
+    <section id="resources">
+        <h2>Ресурсы</h2>
+        <table>
+            <thead><tr><th>Ресурс</th><th>Что делают из него</th></tr></thead>
+            <tbody>
+            <tr><td>Железная руда</td><td>Железные слитки → пластины, стержни, винты</td></tr>
+            <tr><td>Медная руда</td><td>Медные слитки → проволока, кабель</td></tr>
+            <tr><td>Известняк</td><td>Бетон</td></tr>
+            <tr><td>Уголь</td><td>Топливо для генераторов, сталь</td></tr>
+            <tr><td>Нефть</td><td>Пластик, резина, топливо</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="machines">
+        <h2>Основные машины</h2>
+        <table>
+            <thead><tr><th>Машина</th><th>Назначение</th></tr></thead>
+            <tbody>
+            <tr><td>Бур (Miner)</td><td>Добывает руду из залежи</td></tr>
+            <tr><td>Плавильня (Smelter)</td><td>Переплавляет руду в слитки</td></tr>
+            <tr><td>Конструктор (Constructor)</td><td>Делает простые детали из одного ресурса</td></tr>
+            <tr><td>Сборщик (Assembler)</td><td>Объединяет два ресурса в деталь</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="belts">
+        <h2>Конвейерные ленты</h2>
+        <p>Пропускная способность растёт с уровнем ленты:</p>
+        <table>
+            <thead><tr><th>Лента</th><th>Предметов в минуту</th></tr></thead>
+            <tbody>
+            <tr><td>Mk.1</td><td>60</td></tr>
+            <tr><td>Mk.2</td><td>120</td></tr>
+            <tr><td>Mk.3</td><td>270</td></tr>
+            <tr><td>Mk.4</td><td>480</td></tr>
+            <tr><td>Mk.5</td><td>780</td></tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer>Группа 11-541 · учебный проект, не является официальным ресурсом игры · <span id="year"></span></footer>
+<script src="js/main.js"></script>
+</body>
+</html>

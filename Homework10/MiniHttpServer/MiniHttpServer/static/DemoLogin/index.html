@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo Login — учебная форма</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="card">
+    <h1>Demo Portal</h1>
+    <p class="hint">Учебная форма. Не вводите настоящие логины и пароли — используйте тестовые значения.</p>
+
+    <form id="demo-form" action="/auth/sendemail" method="post">
+        <label for="demoUser">Имя (demoUser)</label>
+        <input id="demoUser" name="demoUser" type="text" value="demoUser" maxlength="100" required>
+
+        <label for="message">Сообщение (message)</label>
+        <input id="message" name="message" type="text" value="Hello from demo form" maxlength="2000" required>
+
+        <button type="submit">Отправить</button>
+    </form>
+
+    <p id="status" role="status"></p>
+    <p><a href="/">← MiniHttpServer</a></p>
+</main>
+<script>
+    // Без JavaScript форма отправится обычным POST; с JavaScript ответ показывается на странице.
+    var form = document.getElementById('demo-form');
+    var status = document.getElementById('status');
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        status.textContent = 'Отправка…';
+        status.className = '';
+
+        fetch(form.action, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(new FormData(form)).toString()
+        })
+            .then(function (response) {
+                return response.json().then(function (data) { return { ok: response.ok, data: data }; });
+            })
+            .then(function (result) {
+                status.textContent = result.data.message;
+                status.className = result.ok ? 'ok' : 'error';
+            })
+            .catch(function () {
+                status.textContent = 'Сервер недоступен';
+                status.className = 'error';
+            });
+    });
+</script>
+</body>
+</html>

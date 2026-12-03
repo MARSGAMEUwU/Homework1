@@ -1,0 +1,16 @@
+:root { --bg: #eef1f8; --card: #fff; --fg: #1d2433; --muted: #66708a; --accent: #3b6cf6; }
+@media (prefers-color-scheme: dark) { :root { --bg: #12151c; --card: #1c212c; --fg: #e6e9f2; --muted: #9aa3b8; } }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1rem; font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+.card { width: 100%; max-width: 380px; background: var(--card); border-radius: 14px; padding: 1.6rem; box-shadow: 0 4px 18px rgba(0,0,0,.15); }
+h1 { margin: 0 0 .3rem; }
+.hint { color: var(--muted); font-size: .9rem; margin-top: 0; }
+label { display: block; margin: 1rem 0 .3rem; font-size: .9rem; color: var(--muted); }
+input { width: 100%; padding: .7rem .8rem; border-radius: 8px; border: 1px solid rgba(128,128,128,.4); background: transparent; color: inherit; font-size: 1rem; }
+input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+button { margin-top: 1.2rem; width: 100%; padding: .8rem; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-size: 1rem; cursor: pointer; }
+button:hover { filter: brightness(1.1); }
+#status { min-height: 1.4em; font-weight: 600; }
+#status.ok { color: #1f9d4d; }
+#status.error { color: #d93f3f; }
+a { color: var(--accent); }

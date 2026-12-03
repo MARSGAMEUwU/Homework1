@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>MiniHttpServer.ORM</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- Библиотека не зависит от HTTP-фреймворка: только ADO.NET и драйвер PostgreSQL. -->
+  <ItemGroup>
+    <PackageReference Include="Npgsql.NetTopologySuite" Version="10.0.3" />
+  </ItemGroup>
+
+</Project>

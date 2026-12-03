@@ -1,0 +1,27 @@
+{
+  "Host": "127.0.0.1",
+  "Port": 8888,
+  "Path": "",
+  "PublicDirectoryPath": "static",
+  "TemplatesDirectoryPath": "Templates",
+  "DefaultDocument": "index.html",
+  "ServerName": "MiniHttpServer/1.0",
+  "MaxConcurrentRequests": 128,
+  "MaxRequestBodyBytes": 1048576,
+  "ShutdownTimeoutSeconds": 5,
+
+  "ConnectionString": "Host=localhost;Port=5433;Database=orisdb;Username=postgres;Password=213546",
+
+  "Smtp": {
+    "DeliveryMode": "PickupDirectory",
+    "PickupDirectory": "outbox",
+    "Host": "localhost",
+    "Port": 1025,
+    "UseSsl": false,
+    "UserName": "",
+    "PasswordEnvironmentVariable": "MINIHTTPSERVER_SMTP_PASSWORD",
+    "FromAddress": "noreply@minihttpserver.local",
+    "ToAddress": "student@minihttpserver.local",
+    "TimeoutSeconds": 15
+  }
+}
