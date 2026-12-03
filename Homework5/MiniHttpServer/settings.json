@@ -1,0 +1,12 @@
+{
+  "Host": "127.0.0.1",
+  "Port": 8888,
+  "Path": "connection",
+  "StaticPath": "static",
+  "Smtp": {
+    "Sender": "",
+    "AppPassword": "",
+    "Host": "smtp.yandex.ru",
+    "Port": 465
+  }
+}

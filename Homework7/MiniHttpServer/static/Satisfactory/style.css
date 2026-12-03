@@ -1,0 +1,112 @@
+@font-face {
+  font-family: Noto;
+  src: url("assets/NotoSans.ttf");
+}
+@font-face {
+  font-family: Satisfontory;
+  src: url("assets/Satisfontory_v1.5.ttf");
+}
+:root {
+  --paper: #eee;
+  --surface: #e0e0e0;
+  --panel: #ccc;
+  --line: #aaa;
+  --ink: #202020;
+  --link: #0645ad;
+  --orange: #fa9549;
+  --navy: #000538;
+  --steel: #465461;
+  --bronze: #4f4136;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper) url("assets/Site-background-light.png") bottom left / 100% auto fixed no-repeat;
+  font: 14px/1.6 Noto, Arial, sans-serif;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+img { max-width: 100%; vertical-align: middle; }
+header {
+  height: 35px;
+  padding: 0 12px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 14px Arial, sans-serif;
+}
+header a { color: var(--paper); }
+header a:first-child { margin-right: auto; }
+.logo { display: block; width: fit-content; margin: auto; }
+.logo img { display: block; object-fit: contain; }
+.layout {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  gap: 16px;
+  max-width: 1680px;
+  margin: auto;
+  padding: 0 16px;
+}
+aside nav, main, footer { background: var(--surface); }
+aside nav { margin-bottom: 10px; padding: 5px 8px; border-radius: 9px; }
+aside h3 { margin: 0 0 4px; text-align: center; font-size: 15px; font-weight: normal; border-bottom: 1px solid var(--orange); }
+aside a { display: block; font-size: 12px; font-weight: bold; }
+main { min-width: 0; border-radius: 24px; padding: 0 29px 20px; }
+.tabs { display: flex; flex-wrap: wrap; align-items: center; margin: 0 -29px 39px; padding: 0 18px; border-bottom: 1px solid var(--line); }
+.tabs a { padding: 9px; }
+.tabs a:nth-child(3) { margin-left: auto; }
+.tabs a:first-child, .tabs a:nth-child(3) { background: var(--orange); color: var(--ink); }
+.tabs a:last-child { padding: 3px 8px; width: 18rem; border: 1px solid var(--line); }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) min(43%, 510px); gap: 10px; }
+.columns > div { display: flex; flex-direction: column; }
+.columns section { flex: auto; }
+section { margin-bottom: 20px; padding-bottom: 6px; border-radius: 20px 20px 5px 5px; background: var(--panel); text-align: center; overflow: hidden; }
+h1, h2 {
+  margin: 0 0 7px;
+  padding: 0 1em;
+  color: var(--paper);
+  background:
+    url("assets/Corner_top_left.png") left top / .9em no-repeat,
+    url("assets/Bolt.png") left bottom / .6em no-repeat,
+    url("assets/Bolt.png") right bottom / .6em no-repeat,
+    url("assets/Middle.png") left center / 1px .3em repeat-x,
+    linear-gradient(var(--steel), var(--bronze));
+  font: 24px/1.68 Satisfontory, Noto, sans-serif;
+  letter-spacing: .025em;
+  text-align: center;
+}
+h1 { font-size: 36px; }
+article { text-align: left; }
+article, section > p { padding: 0 6px; }
+p { margin: .45em 0; }
+ul { padding-left: 1.8em; }
+table { margin: auto; border-collapse: collapse; }
+td, th { padding: 2px 4px; }
+.columns td { text-align: left; }
+.columns td:first-child { text-align: right; }
+.topics, .social, .community { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.topics a { width: 100px; }
+.social, .community { align-items: center; gap: 16px; }
+figure { margin: 8px auto; width: min(96%, 480px); position: relative; }
+figure img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+figcaption { pointer-events: none; position: absolute; inset: 0 0 auto; padding: 8px; background: var(--ink); color: var(--paper); text-align: left; }
+small { display: block; }
+footer { margin: 16px; padding: 12px; font-size: 12px; }
+footer a { margin-right: 8px; }
+
+@media (max-width: 960px) {
+  .columns { grid-template-columns: 1fr; }
+  .tabs a:last-child { width: auto; }
+}
+@media (max-width: 700px) {
+  .layout { display: flex; flex-direction: column; padding: 0 8px; }
+  aside { order: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  main { padding: 0 8px 12px; }
+  h1 { font-size: 28px; }
+  .tabs { margin: 0 0 16px; padding: 0 6px; }
+  .tabs a { padding: 5px; }
+  .tabs a:nth-child(3) { margin-left: 0; }
+}

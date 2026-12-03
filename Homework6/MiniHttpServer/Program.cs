@@ -5,7 +5,7 @@ try
 {
     var loggingHandler = new LoggingHandler();
     var staticFilesHandler = new StaticFilesHandler();
-    var controllersHandler = new ControllersHandler(typeof(Program).Assembly);
+    var controllersHandler = new ControllersHandler();
     var notFoundHandler = new NotFoundHandler();
     loggingHandler.SetNext(staticFilesHandler);
     staticFilesHandler.SetNext(controllersHandler);

@@ -23,7 +23,7 @@ public class TestController(HttpListenerContext context) : BaseController(contex
     [Get]
     public IHttpResult Index()
     {
-        return Page("Test/Heading.html", new { Message = "Hello World!" });
+        return Html("<h1>Hello World!</h1>");
     }
 
     [Get]
@@ -39,7 +39,7 @@ public class TestController(HttpListenerContext context) : BaseController(contex
     [Get]
     public IHttpResult Hello()
     {
-        return Page("Test/Message.html", new { Message = "Hello World!" });
+        return Html("Hello World!");
     }
 
     [Get]
@@ -52,6 +52,6 @@ public class TestController(HttpListenerContext context) : BaseController(contex
     [Post]
     public IHttpResult Submit()
     {
-        return Page("Test/Message.html", new { Message = "POST request processed" });
+        return Html("POST request processed");
     }
 }

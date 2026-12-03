@@ -8,8 +8,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <None Include="..\MiniHttpServer.zip" Link="MiniHttpServer.zip" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\MiniHttpServer.zip')" />
-      <None Update="settings.json;static\**\*;Templates\**\*">
+      <None Update="settings.json;static\**\*">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>
       <None Update="static\SearcherFinder\index.html">
@@ -18,12 +17,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Controllers\" />
-      <ProjectReference Include="..\MiniHttpServer.Framework\MiniHttpServer.Framework.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
       <PackageReference Include="MailKit" Version="5.0.0" />
+      <None Include="../MiniHttpServer.zip" Link="MiniHttpServer.zip" CopyToOutputDirectory="PreserveNewest" Condition="Exists('../MiniHttpServer.zip')" />
     </ItemGroup>
-
 </Project>
